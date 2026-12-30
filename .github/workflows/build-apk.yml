@@ -1,0 +1,63 @@
+name: Build Al-Quran Bangla APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Baloo Da 2 Bangla Font (Google Fonts OFL)
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fSL "https://raw.githubusercontent.com/google/fonts/main/ofl/balooda2/BalooDa2%5Bwght%5D.ttf" -o app/src/main/assets/fonts/BalooDa2-Regular.ttf || true
+          cp app/src/main/assets/fonts/BalooDa2-Regular.ttf app/src/main/assets/fonts/BalooDa2-SemiBold.ttf || true
+
+      - name: Apply Custom App Icon (if custom_app_icon/app_icon.png exists)
+        run: |
+          if [ -f "custom_app_icon/app_icon.png" ]; then
+            python3 - << 'PY'
+          import os, subprocess
+          subprocess.check_call(["pip", "install", "-q", "Pillow"])
+          from PIL import Image
+          img = Image.open("custom_app_icon/app_icon.png").convert("RGBA")
+          sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+          for d, s in sizes.items():
+              out_dir = f"app/src/main/res/mipmap-{d}"
+              os.makedirs(out_dir, exist_ok=True)
+              resized = img.resize((s, s), Image.Resampling.LANCZOS)
+              resized.save(os.path.join(out_dir, "ic_launcher.png"))
+              resized.save(os.path.join(out_dir, "ic_launcher_round.png"))
+          for xml in ["app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml", "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"]:
+              if os.path.exists(xml):
+                  os.remove(xml)
+          print("Custom app icon applied for all densities!")
+          PY
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Al-Quran-Bangla-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
