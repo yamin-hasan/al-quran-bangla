@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_primary">#0E6B50</color>
+    <color name="emerald_dark">#094D39</color>
+    <color name="emerald_soft">#E8F5F0</color>
+    <color name="gold_accent">#C8A24D</color>
+    <color name="gold_soft">#F7F1E1</color>
+
+    <color name="bg_screen">#F7F8FA</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_pill">#EFF2F5</color>
+    <color name="divider_soft">#E9ECEF</color>
+
+    <color name="text_primary">#182026</color>
+    <color name="text_secondary">#66707A</color>
+    <color name="text_arabic">#11181C</color>
+
+    <color name="sepia_bg">#F6EFE2</color>
+    <color name="sepia_card">#FDF9F0</color>
+    <color name="sepia_text">#3B2E1E</color>
+
+    <color name="dark_bg">#121517</color>
+    <color name="dark_card">#1C2125</color>
+    <color name="dark_text">#ECEFF1</color>
+    <color name="dark_text_secondary">#9AA5B1</color>
+    <color name="dark_highlight">#193B30</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

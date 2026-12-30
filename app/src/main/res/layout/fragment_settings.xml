@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nav_settings"
+            android:textColor="@color/emerald_primary"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Top Card: Bangla / English Language Switcher -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_apple"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/section_language"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_pill_white"
+                android:orientation="horizontal"
+                android:padding="2dp">
+
+                <TextView
+                    android:id="@+id/btnLangBn"
+                    android:layout_width="76dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="বাংলা"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnLangEn"
+                    android:layout_width="76dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="English"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Section: Location & Prayer -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/section_location_prayer"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card_apple"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:id="@+id/rowChangeArea"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/setting_change_area"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvCurrentArea"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/emerald_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+            <LinearLayout
+                android:id="@+id/rowMadhab"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/setting_madhab"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvMadhabValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/madhab_hanafi"
+                    android:textColor="@color/emerald_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/setting_hijri_adjust"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+                <Button android:id="@+id/btnHijriMinus" style="?android:attr/borderlessButtonStyle" android:layout_width="40dp" android:layout_height="36dp" android:text="-1" android:textColor="@color/emerald_primary" />
+                <TextView android:id="@+id/tvHijriOffset" android:layout_width="36dp" android:layout_height="wrap_content" android:gravity="center" android:text="0" android:textColor="@color/text_primary" android:textStyle="bold" />
+                <Button android:id="@+id/btnHijriPlus" style="?android:attr/borderlessButtonStyle" android:layout_width="40dp" android:layout_height="36dp" android:text="+1" android:textColor="@color/emerald_primary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Section: Auto Adhan -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/section_auto_adhan"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card_apple"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swAdhanMaster" android:layout_width="match_parent" android:layout_height="44dp" android:text="@string/setting_auto_adhan" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swAdhanFajr" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/prayer_fajr" android:textColor="@color/text_primary" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swAdhanZuhr" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/prayer_zuhr" android:textColor="@color/text_primary" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swAdhanAsr" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/prayer_asr" android:textColor="@color/text_primary" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swAdhanMaghrib" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/prayer_maghrib" android:textColor="@color/text_primary" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swAdhanIsha" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/prayer_isha" android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Section: Quran Display -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/section_quran_display"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card_apple"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout android:id="@+id/rowArabicScript" android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/setting_arabic_script" android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvScriptValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/emerald_primary" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowTheme" android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/setting_theme" android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvThemeValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/emerald_primary" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting_font_size" android:textColor="@color/text_primary" />
+                <SeekBar android:id="@+id/seekFontSize" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:max="16" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swPronunciation" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/setting_pronunciation" android:textColor="@color/text_primary" />
+
+            <LinearLayout android:id="@+id/rowTranslation" android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/setting_translation" android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvTranslationValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/emerald_primary" android:textStyle="bold" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/swKeepScreenOn" android:layout_width="match_parent" android:layout_height="42dp" android:text="@string/setting_keep_screen_on" android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Section: Audio & Storage -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/section_audio_storage"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_card_apple"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout android:id="@+id/rowReciter" android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/setting_reciter" android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvReciterValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxEms="10" android:maxLines="1" android:textColor="@color/emerald_primary" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowClearAudio" android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/setting_downloaded_audio" android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvAudioSize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/emerald_primary" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

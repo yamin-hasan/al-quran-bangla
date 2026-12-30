@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">আল-কুরআন বাংলা</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_quran">কুরআন</string>
+    <string name="nav_bookmark">বুকমার্ক</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">লোকেশন ও নামাজের সময়</string>
+    <string name="onboarding_subtitle">আপনার এলাকার সঠিক নামাজের সময়, অটো আজান এবং কিবলার দিক জানতে লোকেশন সেট করুন।</string>
+    <string name="choose_location">এলাকা নির্বাচন করুন</string>
+    <string name="label_division">বিভাগ</string>
+    <string name="label_district">জেলা</string>
+    <string name="label_upazila">উপজেলা</string>
+    <string name="btn_auto_gps">GPS দিয়ে অটো-ডিটেক্ট করুন</string>
+    <string name="btn_continue">এগিয়ে যান</string>
+
+    <!-- Home -->
+    <string name="upcoming_prayer">পরবর্তী ওয়াক্ত</string>
+    <string name="time_remaining">%1$s হতে বাকি</string>
+    <string name="sunrise">সূর্যোদয়</string>
+    <string name="sunset">সূর্যাস্ত</string>
+    <string name="quick_qibla">কিবলা</string>
+    <string name="quick_tasbih">তাসবিহ</string>
+    <string name="quick_dua">দোয়া</string>
+    <string name="quick_calendar">ক্যালেন্ডার</string>
+    <string name="todays_prayer_times">আজকের নামাজের সময়</string>
+    <string name="last_read">সর্বশেষ পড়া</string>
+    <string name="continue_reading">পড়া চালিয়ে যান</string>
+    <string name="no_last_read">এখনো পড়া শুরু হয়নি — সূরা ফাতিহা পড়ুন</string>
+
+    <!-- Prayer names -->
+    <string name="prayer_sahri">সাহরি শেষ</string>
+    <string name="prayer_fajr">ফজর</string>
+    <string name="prayer_ishraq">ইশরাক</string>
+    <string name="prayer_diprohor">দ্বিপ্রহর (নিষিদ্ধ)</string>
+    <string name="prayer_zuhr">যোহর</string>
+    <string name="prayer_asr">আসর</string>
+    <string name="prayer_maghrib">মাগরিব / ইফতার</string>
+    <string name="prayer_isha">ইশা</string>
+    <string name="next_badge">পরবর্তী</string>
+
+    <!-- Quran -->
+    <string name="search_quran_hint">সূরা বা আয়াত খুঁজুন...</string>
+    <string name="tab_surah">সূরা</string>
+    <string name="tab_para">পারা</string>
+    <string name="ayahs_label">আয়াত</string>
+    <string name="ayah_label">আয়াত</string>
+    <string name="downloading_surah">ডাউনলোড হচ্ছে (%1$d/%2$d)...</string>
+    <string name="download_complete">অফলাইন অডিও ডাউনলোড সম্পন্ন হয়েছে</string>
+    <string name="download_failed">ডাউনলোড ব্যর্থ হয়েছে, ইন্টারনেট চেক করুন</string>
+    <string name="copied_ayah">আয়াত কপি করা হয়েছে</string>
+
+    <!-- Bookmark -->
+    <string name="saved_ayahs">সংরক্ষিত আয়াত</string>
+    <string name="saved_surahs">সংরক্ষিত সূরা</string>
+    <string name="no_bookmarks">এখনো কোনো বুকমার্ক সেভ করা হয়নি</string>
+
+    <!-- Settings -->
+    <string name="section_language">অ্যাপের ভাষা</string>
+    <string name="section_location_prayer">লোকেশন ও নামাজ</string>
+    <string name="section_auto_adhan">অটো আজান ও নোটিফিকেশন</string>
+    <string name="section_quran_display">কুরআন ডিসপ্লে</string>
+    <string name="section_audio_storage">অডিও ও স্টোরেজ</string>
+
+    <string name="setting_location">বর্তমান এলাকা</string>
+    <string name="setting_change_area">বিভাগ / জেলা / উপজেলা পরিবর্তন</string>
+    <string name="setting_madhab">মাজহাব (আসর)</string>
+    <string name="madhab_hanafi">হানাফি</string>
+    <string name="madhab_shafi">শাফেয়ী</string>
+    <string name="setting_hijri_adjust">হিজরি তারিখ অ্যাডজাস্ট</string>
+    <string name="setting_auto_adhan">অটো আজান (মাস্টার)</string>
+    <string name="setting_arabic_script">আরবি স্ক্রিপ্ট</string>
+    <string name="script_indopak">ইন্দোপাক</string>
+    <string name="script_uthmanic">উসমানি</string>
+    <string name="setting_theme">রিডিং থিম</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_sepia">সেপিয়া</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="setting_font_size">ফন্টের সাইজ</string>
+    <string name="setting_pronunciation">বাংলা উচ্চারণ দেখান</string>
+    <string name="setting_translation">বাংলা অনুবাদ</string>
+    <string name="trans_muhi">মুহিউদ্দীন খান</string>
+    <string name="trans_hoque">জহুরুল হক</string>
+    <string name="setting_keep_screen_on">পড়ার সময় স্ক্রিন অন রাখুন</string>
+    <string name="setting_reciter">কারী নির্বাচন (৪১ জন)</string>
+    <string name="setting_repeat">আয়াত রিপিট</string>
+    <string name="setting_downloaded_audio">ডাউনলোডকৃত অডিও</string>
+    <string name="clear_audio">মুছুন</string>
+    <string name="audio_cleared">সব ডাউনলোডকৃত অডিও মুছে ফেলা হয়েছে</string>
+
+    <!-- Tools -->
+    <string name="qibla_title">কিবলা কম্পাস</string>
+    <string name="qibla_hint">ফোনটি সমতলে রেখে ধীরে ধীরে ঘোরান</string>
+    <string name="tasbih_title">ডিজিটাল তাসবিহ</string>
+    <string name="tasbih_reset">রিসেট</string>
+    <string name="dua_title">মাসনূন দোয়া ও যিকির</string>
+    <string name="calendar_title">মাসিক নামাজের ক্যালেন্ডার</string>
+</resources>

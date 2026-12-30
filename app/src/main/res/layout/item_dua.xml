@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_apple"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView android:id="@+id/tvDuaTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/emerald_primary" android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvDuaArabic" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="end" android:textColor="@color/text_arabic" android:textSize="22sp" />
+    <TextView android:id="@+id/tvDuaMeaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_primary" android:textSize="14sp" />
+</LinearLayout>
