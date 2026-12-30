@@ -1,7 +1,6 @@
 workflows:
   android-debug-build:
     name: Build Al-Quran Bangla APK
-    instance_type: linux_x2
     max_build_duration: 30
     environment:
       java: 17
@@ -17,7 +16,7 @@ workflows:
       - name: Apply Custom App Icon
         script: |
           if [ -f "custom_app_icon/app_icon.png" ]; then
-            pip3 install -q Pillow
+            pip3 install --break-system-packages -q Pillow || pip3 install -q Pillow
             python3 - << 'PY'
           import os
           from PIL import Image
@@ -38,7 +37,7 @@ workflows:
       - name: Install Gradle 8.7 and Build Debug APK
         script: |
           curl -fSL "https://services.gradle.org/distributions/gradle-8.7-bin.zip" -o /tmp/gradle-8.7.zip
-          unzip -q /tmp/gradle-8.7.zip -d /tmp/gradle
+          unzip -qo /tmp/gradle-8.7.zip -d /tmp/gradle
           /tmp/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon
     artifacts:
       - app/build/outputs/apk/debug/*.apk
