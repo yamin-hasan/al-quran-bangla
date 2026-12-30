@@ -1,0 +1,44 @@
+workflows:
+  android-debug-build:
+    name: Build Al-Quran Bangla APK
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      java: 17
+    scripts:
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=${ANDROID_SDK_ROOT:-$ANDROID_HOME}" > "$CM_BUILD_DIR/local.properties"
+      - name: Download Baloo Da 2 Bangla Font
+        script: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fSL "https://raw.githubusercontent.com/google/fonts/main/ofl/balooda2/BalooDa2%5Bwght%5D.ttf" -o app/src/main/assets/fonts/BalooDa2-Regular.ttf || true
+          cp app/src/main/assets/fonts/BalooDa2-Regular.ttf app/src/main/assets/fonts/BalooDa2-SemiBold.ttf || true
+      - name: Apply Custom App Icon
+        script: |
+          if [ -f "custom_app_icon/app_icon.png" ]; then
+            pip3 install -q Pillow
+            python3 - << 'PY'
+          import os
+          from PIL import Image
+          img = Image.open("custom_app_icon/app_icon.png").convert("RGBA")
+          sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+          for d, s in sizes.items():
+              out_dir = f"app/src/main/res/mipmap-{d}"
+              os.makedirs(out_dir, exist_ok=True)
+              resized = img.resize((s, s), Image.Resampling.LANCZOS)
+              resized.save(os.path.join(out_dir, "ic_launcher.png"))
+              resized.save(os.path.join(out_dir, "ic_launcher_round.png"))
+          for xml in ["app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml", "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"]:
+              if os.path.exists(xml):
+                  os.remove(xml)
+          print("Custom app icon applied!")
+          PY
+          fi
+      - name: Install Gradle 8.7 and Build Debug APK
+        script: |
+          curl -fSL "https://services.gradle.org/distributions/gradle-8.7-bin.zip" -o /tmp/gradle-8.7.zip
+          unzip -q /tmp/gradle-8.7.zip -d /tmp/gradle
+          /tmp/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
